@@ -51,7 +51,7 @@
         <summary>
           
     <h2>DIRECCION</h2>
-    <a href="https://www.google.com/maps/place/Escuela+de+Educaci%C3%B3n+Secundaria+T%C3%A9cnica+(E.E.S.T.)+N%C2%BA5/@-34.7886197,-58.1900716,17z/data=!3m1!4b1!4m6!3m5!1s0x95a3298bdd7b6e03:0x9b23e70f725df856!8m2!3d-34.7886197!4d-58.1874967!16s%2Fg%2F11h0_hf53k?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D">abrir</a>
+    <a href="https://www.google.com/maps/place/Escuela+de+Educaci%C3%B3n+Secundaria+T%C3%A9cnica+(E.E.S.T.)+N%C2%BA5/@-34.7886197,-58.1900716,17z/data=!3m1!4b1!4m6!3m5!1s0x95a3298bdd7b6e03:0x9b23e70f725df856!8m2!3d-34.7886197!4d-58.1874967!16s%2Fg%2F11h0_hf53k?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">abrir</a>
   </summary>
 </details>
 
@@ -101,7 +101,6 @@
           </div>
         </a>
       </div>
-      """
       <div class="proyectos-columna">
         <a class="proyecto-card" href="https://sosadssin.github.io/Notas/" target="_blank" rel="noopener">
           <div class="proyecto-titulo">Notas</div>
@@ -109,8 +108,28 @@
             <p><strong>Descripción:</strong>Notas</p>
             <p><strong>Tecnologías:</strong> HTML, CSS, JavaScript, firebase</p>
           </div>
-        </a>"""
-      
+        </a>
+
+        <!-- Proyecto normal: reemplazá el href y los datos cuando lo tengas -->
+        <a class="proyecto-card" href="http://10.0.5.234/TutorialEsp8266/VerDatos.php" target="_blank" rel="noopener">
+          <div class="proyecto-titulo">Sistema de Almacenamiento de granos en Silos</div>
+          <div class="proyecto-info">
+            <p><strong>Descripción:</strong> Es un sistema que permite supervisar los granos dentro de los silos.</p>
+            <p><strong>Tecnologías:</strong> HTML, CSS, JavaScript, php</p>
+          </div>
+        </a>
+
+        <!-- Proyecto con botón de reproducción de video -->
+        <div class="proyecto-card proyecto-con-video">
+          <div class="proyecto-titulo">VideoJuego de Terror</div>
+          <div class="proyecto-info">
+            <p><strong>Descripción:</strong> Proyecto realizado con la profe Moreira, este es un juego de terror y accion donde nos quedamos atrapados en la ecuela y tenemos que salir.</p>
+            <p><strong>Tecnologías:</strong> Godot, Sketchup, blender</p>
+            <!-- Podés pegar el link acá mismo: data-video="https://..." -->
+            <button class="btn-video" type="button" data-video="Videos/2026-12-14 19-19-29.mp4" aria-label="Reproducir video" title="Reproducir video"></button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -189,6 +208,16 @@
     <p class="footer-copy">© 2026 Sosa Sebastian · Hecho con HTML, CSS & JS</p>
   </footer>
 
-  <script src="script.js"></script>
+  <!-- ═══════════════ MODAL DE VIDEO ═══════════════ -->
+  <!-- El link del video se configura en script.js (const URL_VIDEO)
+       o directo en el botón con data-video="..." -->
+  <dialog id="modalVideo" class="modal-video" aria-label="Video del proyecto">
+    <button class="modal-video-cerrar" type="button" aria-label="Cerrar video">×</button>
+    <video id="videoProyecto" class="modal-video-reproductor" controls playsinline preload="metadata"></video>
+    <div id="videoEmbed" class="modal-video-embed" hidden></div>
+    <p id="avisoVideo" class="modal-video-aviso" hidden></p>
+  </dialog>
+
+  <script src="script.js?v=6"></script>
 </body>
 </html>

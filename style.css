@@ -544,15 +544,82 @@ header {
   color: #ffd166;
 }
 
+/* Botón de reproducción: triángulo dentro de un círculo */
+.proyecto-con-video .proyecto-info {
+  font-size: 0.8rem;
+  gap: 0.3rem;
+  padding: 0.8rem;
+}
+
+.btn-video {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  margin: 0.15rem auto 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-video::after {
+  content: '';
+  display: block;
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 13px solid #fff;
+  margin-left: 4px;
+}
+
+.btn-video:hover,
+.btn-video:focus-visible {
+  background: rgba(255, 209, 102, 0.35);
+  border-color: #ffd166;
+  transform: scale(1.12);
+  outline: none;
+}
+
+/* Mantener los datos visibles cuando el botón recibe el foco */
+.proyecto-card:focus-within .proyecto-info {
+  opacity: 1;
+}
+
+.proyecto-card:focus-within .proyecto-titulo {
+  opacity: 0;
+}
+
+/* La tarjeta del video queda sola en la última fila: la centramos */
+@media (min-width: 1101px) {
+  .proyecto-con-video {
+    grid-column: 2 / 3;
+  }
+}
+
 @media (max-width: 1100px) {
   .proyectos-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .proyecto-con-video {
+    grid-column: 1 / 3;
+    justify-self: center;
+    width: calc(50% - 0.625rem);
   }
 }
 
 @media (max-width: 640px) {
   .proyectos-grid {
     grid-template-columns: 1fr;
+  }
+  .proyecto-con-video {
+    grid-column: auto;
+    width: 100%;
   }
 }
 
@@ -770,4 +837,94 @@ header {
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* ═══════════════════════════════════════════
+   MODAL DE VIDEO
+═══════════════════════════════════════════ */
+.modal-video {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(90vw, 900px);
+  height: fit-content;
+  max-width: none;
+  max-height: 90vh;
+  padding: 0;
+  border: none;
+  border-radius: 16px;
+  background: #0b1626;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  color: white;
+}
+
+.modal-video::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(4px);
+}
+
+.modal-video-reproductor {
+  display: block;
+  width: 100%;
+  max-height: 78vh;
+  background: #000;
+  border-radius: 16px 16px 0 0;
+}
+
+/* Contenedor para videos de YouTube / Vimeo */
+.modal-video-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 78vh;
+  background: #000;
+  border-radius: 16px 16px 0 0;
+  overflow: hidden;
+}
+
+.modal-video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.modal-video-embed[hidden],
+.modal-video-reproductor[hidden] {
+  display: none;
+}
+
+.modal-video-cerrar {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid white;
+  background: #e63946;
+  color: white;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.modal-video-cerrar:hover {
+  transform: scale(1.1);
+  background: #ff5252;
+}
+
+.modal-video-aviso {
+  margin: 0;
+  padding: 0.9rem 1rem 1.1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #ffd166;
+}
+
+.modal-video-aviso[hidden] {
+  display: none;
 }

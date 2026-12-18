@@ -167,3 +167,94 @@ const observerNav = new IntersectionObserver((entries) => {
 }, { threshold: 0.45 });
 
 secciones.forEach(s => observerNav.observe(s));
+
+// ── LINK DEL VIDEO ─────────────────────────────────────────────
+// Pegá acá el link y listo. Ejemplos:
+//   'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
+//   'https://youtu.be/dQw4w9WgXcQ'
+//   'https://vimeo.com/123456789'
+//   'https://ejemplo.com/video.mp4'   o   'Videos/proyecto.mp4'
+// También podés ponerlo en el botón con data-video="https://..."
+const URL_VIDEO = 'Videos/proyecto.mp4';
+
+const modalVideo     = document.getElementById('modalVideo');
+const videoProyecto  = document.getElementById('videoProyecto');
+const videoEmbed     = document.getElementById('videoEmbed');
+const avisoVideo     = document.getElementById('avisoVideo');
+const btnCerrarVideo = document.querySelector('.modal-video-cerrar');
+
+// Convierte links de YouTube / Vimeo en reproductores embebidos
+function embedDe(url) {
+  const yt = url.match(/(?:youtube\.com\/watch\?(?:.*&)?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]{11})/i);
+  if (yt) return `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0`;
+  const vm = url.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
+  if (vm) return `https://player.vimeo.com/video/${vm[1]}?autoplay=1`;
+  return null;
+}
+
+function prepararVideo(url) {
+  const embed    = embedDe(url);
+  const sinVideo = !url;
+
+  if (videoEmbed) videoEmbed.innerHTML = '';
+
+  if (avisoVideo) {
+    avisoVideo.innerHTML = sinVideo
+      ? 'Pegá el link en <strong>script.js</strong> (URL_VIDEO) o en el botón con <strong>data-video="..."</strong>.'
+      : '';
+    avisoVideo.hidden = !sinVideo;
+  }
+
+  if (videoProyecto) videoProyecto.hidden = sinVideo || !!embed;
+  if (videoEmbed) videoEmbed.hidden = sinVideo || !embed;
+
+  if (sinVideo) return;
+
+  if (embed) {
+    videoEmbed.innerHTML = `<iframe src="${embed}" title="Video del proyecto" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  } else {
+    videoProyecto.src = url;
+  }
+}
+
+document.querySelectorAll('.btn-video').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (!modalVideo) return;
+    prepararVideo((btn.dataset.video || URL_VIDEO || '').trim());
+    modalVideo.showModal();
+    if (videoProyecto && !videoProyecto.hidden) videoProyecto.play().catch(() => {});
+  });
+});
+
+function cerrarVideo() {
+  modalVideo?.close();
+}
+
+btnCerrarVideo?.addEventListener('click', cerrarVideo);
+
+// Cerrar al hacer clic fuera del reproductor (en el fondo oscuro)
+modalVideo?.addEventListener('click', (e) => {
+  if (e.target === modalVideo) cerrarVideo();
+});
+
+// Cerrar con Escape incluso si el foco quedó fuera del modal
+modalVideo?.addEventListener('cancel', (e) => {
+  e.preventDefault();
+  cerrarVideo();
+});
+
+// Al cerrar detenemos el video y limpiamos el reproductor
+modalVideo?.addEventListener('close', () => {
+  if (videoProyecto) {
+    videoProyecto.pause();
+    videoProyecto.removeAttribute('src');
+    videoProyecto.load();
+  }
+  if (videoEmbed) videoEmbed.innerHTML = '';
+});
+
+videoProyecto?.addEventListener('error', () => {
+  if (!avisoVideo) return;
+  avisoVideo.textContent = 'No se pudo cargar el video. Revisá el link configurado.';
+  avisoVideo.hidden = false;
+});
