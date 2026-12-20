@@ -6,7 +6,7 @@
   <title>Sosa Sebastian · Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6"/>
+  <link rel="stylesheet" href="style.css?v=8"/>
 </head>
 <body>
 
@@ -111,23 +111,35 @@
         </a>
 
         <!-- Proyecto normal: reemplazá el href y los datos cuando lo tengas -->
-        <a class="proyecto-card" href="http://10.0.5.234/TutorialEsp8266/VerDatos.php" target="_blank" rel="noopener">
+        <div class="proyecto-card proyecto-con-doc">
+          <!-- Enlace que cubre toda la tarjeta (para que el botón de documentación no quede anidado dentro de otro enlace) -->
+          <a class="proyecto-enlace" href="http://10.0.5.234/TutorialEsp8266/VerDatos.php" target="_blank" rel="noopener" aria-label="Abrir Sistema de Almacenamiento de granos en Silos"></a>
           <div class="proyecto-titulo">Sistema de Almacenamiento de granos en Silos</div>
           <div class="proyecto-info">
             <p><strong>Descripción:</strong> Es un sistema que permite supervisar los granos dentro de los silos.</p>
             <p><strong>Tecnologías:</strong> HTML, CSS, JavaScript, php</p>
           </div>
-        </a>
+          <a class="btn-doc" href="CV/Documentacion_Monitoreo_Silos_Granos.pdf" target="_blank" rel="noopener" type="application/pdf" title="Abrir documentación en PDF en una pestaña nueva" aria-label="Abrir documentación en PDF del proyecto Sistema de Monitoreo de Silos de Granos">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+            <span>Documentación</span>
+            <span class="btn-doc-tag">PDF</span>
+          </a>
+        </div>
 
         <!-- Proyecto con botón de reproducción de video -->
-        <div class="proyecto-card proyecto-con-video">
+        <div class="proyecto-card proyecto-con-video proyecto-con-doc">
           <div class="proyecto-titulo">VideoJuego de Terror</div>
           <div class="proyecto-info">
             <p><strong>Descripción:</strong> Proyecto realizado con la profe Moreira, este es un juego de terror y accion donde nos quedamos atrapados en la ecuela y tenemos que salir.</p>
             <p><strong>Tecnologías:</strong> Godot, Sketchup, blender</p>
             <!-- Podés pegar el link acá mismo: data-video="https://..." -->
-            <button class="btn-video" type="button" data-video="Videos/2026-12-14 19-19-29.mp4" aria-label="Reproducir video" title="Reproducir video"></button>
+            <button class="btn-video" type="button" data-video="Videos/videojuego.mp4" aria-label="Reproducir video" title="Reproducir video"></button>
           </div>
+          <a class="btn-doc" href="CV/Documentacion_EscapeSchool_Videojuego3D.pdf" target="_blank" rel="noopener" type="application/pdf" title="Abrir documentación en PDF en una pestaña nueva" aria-label="Abrir documentación en PDF del proyecto EscapeSchool Videojuego 3D">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+            <span>Documentación</span>
+            <span class="btn-doc-tag">PDF</span>
+          </a>
         </div>
       </div>
     </div>

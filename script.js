@@ -5,11 +5,12 @@
 // ── ENLACES INTERNOS CUANDO SE ABRE COMO ARCHIVO ──
 // Si abrís index.html con doble clic (file://), las páginas .php
 // se muestran como código porque el navegador no ejecuta PHP.
-// Las enviamos por Apache para que se abran y funcionen bien.
+// Solo esas las enviamos por Apache; los archivos (PDF, videos, etc.)
+// se abren directo desde la carpeta local.
 if (location.protocol === 'file:') {
   document.querySelectorAll('a[href]').forEach((enlace) => {
     const href = enlace.getAttribute('href');
-    if (href && !/^(https?:|mailto:|tel:|#|\/)/i.test(href)) {
+    if (href && !/^(https?:|mailto:|tel:|#|\/)/i.test(href) && /\.(php|html?)(\?|#|$)/i.test(href)) {
       enlace.href = 'http://localhost/portfolio/' + href.replace(/^\.\//, '');
     }
   });
